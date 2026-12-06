@@ -43,18 +43,15 @@ def save_config(team, ics_path, silent_no_game, autostart):  # Saves users setti
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
-def set_autostart(enable): # Autostart setup
+def set_autostart(enable):  # Autostart setup
     system = platform.system()
 
-    # Check if runnin .exe or Linux-binary or py.script
+    # Check if running .exe / Linux-binary or .py script
     if getattr(sys, "frozen", False):
         exec_cmd = f'"{sys.executable}" --autostart'
-        vbs_cmd = f'"""{sys.executable}""" --autostart'
     else:
         script_path = os.path.abspath(__file__)
         exec_cmd = f'"{sys.executable}" "{script_path}" --autostart'
-        pythonw_exe = sys.executable.replace("python.exe", "pythonw.exe")
-        vbs_cmd = f'"""{pythonw_exe}""" ""{script_path}"" --autostart'
 
     if system == "Linux":
         autostart_dir = os.path.expanduser("~/.config/autostart")
@@ -82,16 +79,25 @@ def set_autostart(enable): # Autostart setup
             "Programs",
             "Startup",
         )
-        vbs_file = os.path.join(startup_dir, "GameDayNotifier.vbs")
+        bat_file = os.path.join(startup_dir, "GameDayNotifier.bat")
+        old_vbs = os.path.join(startup_dir, "GameDayNotifier.vbs")
+
+        # Poistetaan vanha VBS-tiedosto, jos sellainen jäi aiemmasta versiosta
+        if os.path.exists(old_vbs):
+            os.remove(old_vbs)
+
         if enable:
-            vbs_content = (
-                'Set WshShell = CreateObject("WScript.Shell")\n'
-                f"WshShell.Run {vbs_cmd}, 0, False\n"
-            )
-            with open(vbs_file, "w", encoding="utf-8") as f:
-                f.write(vbs_content)
-        elif os.path.exists(vbs_file):
-            os.remove(vbs_file)
+            if getattr(sys, "frozen", False):
+                win_cmd = f'start "" "{sys.executable}" --autostart'
+            else:
+                script_path = os.path.abspath(__file__)
+                pythonw_exe = sys.executable.replace("python.exe", "pythonw.exe")
+                win_cmd = f'start "" "{pythonw_exe}" "{script_path}" --autostart'
+
+            with open(bat_file, "w", encoding="utf-8") as f:
+                f.write(f"@echo off\n{win_cmd}\n")
+        elif os.path.exists(bat_file):
+            os.remove(bat_file)
 
 def parse_ics_file(file_path): # Reads .ics file
     if not file_path or not os.path.exists(file_path):
@@ -312,7 +318,6 @@ def run_reminder(is_autostart=True): # Logic
             show_popup(
                 team_name, game, title_prefix="Game is starting in 10 minutes!"
             )
-
 
 if __name__ == "__main__":
     if "--autostart" in sys.argv:
