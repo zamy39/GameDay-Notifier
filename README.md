@@ -5,7 +5,7 @@ Desktop notification apps that alert you on computer startup if your selected te
 I kept forgetting about upcoming sports and motorsport events while busy on my computer, so I built these tools to notify me automatically.
 
 ## Included Apps
-* **Game Day Notifier (`Game_Notifier.py`):** Designed for team sports (e.g. NHL, PWHL, Liiga). Supports multiple `.ics` calendars simultaneously.
+* **Game Day Notifier (`Game_Notifier.py`):** Designed for team sports (e.g. NHL, NBA, NFL). Supports multiple `.ics` calendars simultaneously.
 * **Motorsport Notifier (`Motorsports/Motorsport_notifier.py`):** Designed for motorsport series (e.g. F1, WRC, MotoGP, WEC). Supports worldwide track timezones, event end times (`DTEND`), and an option to skip practice sessions.
 
 ---
