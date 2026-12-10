@@ -1,4 +1,4 @@
-# Game Day & Motorsport Notifier 🏒🏎️
+# Game Day & Motorsport Notifier
 
 Desktop notification apps that alert you on computer startup if your selected team or racing series has an event today, and again 10 minutes before the game or session starts. Both local event times and Finnish times (`Europe/Helsinki`) are included.
 
