@@ -23,8 +23,8 @@ I kept forgetting about upcoming sports and motorsport events while busy on my c
 Työpöytäsovellukset, jotka muistuttavat tietokoneen käynnistyksessä, jos valitulla joukkueella tai autourheilusarjalla on tapahtuma kyseisenä päivänä, ja ilmoittavat uudelleen 10 minuuttia ennen ottelun tai session alkua. Mukana sekä paikallinen että Suomen aika. Unohdin toistuvasti tapahtumia tietokoneella ollessani, joten tein ohjelmat muistuttamaan niistä automaattisesti.
 
 ### Mukana olevat ohjelmat
-* **Game Day Notifier (`Game_Notifier.py`):** Joukkuelajeille (esim. NHL, PWHL, Liiga). Tukee usean `.ics`-kalenterin seuraamista samanaikaisesti.
-* **Motorsport Notifier (`Motorsports/Motorsport_notifier.py`):** Autourheilulle (esim. F1, WRC, MotoGP, WEC). Tukee maailmanlaajuisia aikavyöhykkeitä, kisan lopetusaikoja (`DTEND`) sekä harjoitusten suodatusta.
+* **Game Day Notifier (`Game_Notifier.py`):** Joukkuelajeille (esim. NHL, NBA, NFL). Tukee usean `.ics`-kalenterin seuraamista samanaikaisesti.
+* **Motorsport Notifier (`Motorsports/Motorsport_notifier.py`):** Autourheilulle (esim. F1, WRC, MotoGP). Tukee maailmanlaajuisia aikavyöhykkeitä, kisan lopetusaikoja (`DTEND`) sekä harjoitusten suodatusta.
 
 ### Kuinka käyttää
 1. **Lataa valmis ohjelma** Windowsille (`.exe`) tai Linuxille [Releases](../../releases)-sivulta (tai aja Python-skriptit asennettuasi kirjastot: `pip install -r requirements.txt`).
